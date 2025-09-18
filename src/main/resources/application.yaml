@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: ollamaAI
+  ai:
+    ollama:
+#      base-url: http://localhost:11434
+      model:
+        chat: ollama
+      chat:
+        options:
+          model: gemma3:4b
+resilience4J:
+  circuitbreaker:
+    instances:
+      ollama-breaker:
+        sliding-window-type: count_based
+        sliding-window-size: 5
+        failure_rate_threshold: 75
+        minimum-number-of-calls: 5
+        wait-duration-in-open-state: 10s
+        max-wait-duration-in-half-open-state: 5s
+        automatic-transition-from-open-to-half-open-enabled: true

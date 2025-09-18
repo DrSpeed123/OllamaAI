@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ask with Memory</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fafafa;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 70%;
+            height: 40px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            transition: all 0.3s ease-in-out;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .hidden-input {
+          display: none; /* Hides the default file input */
+        }
+
+        .custom-upload-button {
+          display: inline-block; /* Allows styling like a button */
+          background-color: #4CAF50; /* Example background color */
+          color: white; /* Text color */
+          padding: 10px 20px; /* Padding for the button */
+          border: none; /* No border */
+          border-radius: 5px; /* Rounded corners */
+          cursor: pointer; /* Indicates it's clickable */
+          font-family: sans-serif; /* Font style */
+          text-align: center; /* Center the text */
+          text-decoration: none; /* No underline */
+        }
+
+        .custom-upload-button:hover {
+          background-color: #45a049; /* Darker background on hover */
+        }
+
+        ul.messages {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li.user-message {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        li.assistant-message {
+            background-color: #dfffdc;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Вопросы с сохранением контекста</h1>
+
+<div class="container">
+    <form onsubmit="sendQuestion(event)">
+        <input type="text" id="questionInput" placeholder="Задай вопрос..." required />
+        <button type="submit">Отправить</button>
+
+        <input type="file" id="imageUpload" class="hidden-input" accept="image/*">
+        <label for="imageUpload" class="custom-upload-button">Choose Image</label>
+    </form>
+
+    <ul id="messagesContainer" class="messages"></ul>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
